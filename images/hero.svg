@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 680" width="800" height="680" role="img" aria-label="Illustration of a sunlit swimming pool with a swim ring and pool ladder">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffeed6"/>
+      <stop offset="1" stop-color="#fdf6ee"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0.1" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#5adaee"/>
+      <stop offset="0.5" stop-color="#12a2c6"/>
+      <stop offset="1" stop-color="#095a77"/>
+    </linearGradient>
+    <radialGradient id="sunGlow">
+      <stop offset="0" stop-color="#ffcf85" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#ffcf85" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="poolClip"><rect x="42" y="152" width="716" height="466" rx="46"/></clipPath>
+  </defs>
+
+  <rect width="800" height="680" fill="url(#sky)"/>
+
+  <!-- sun -->
+  <circle cx="648" cy="92" r="140" fill="url(#sunGlow)"/>
+  <circle cx="648" cy="92" r="52" fill="#ffc76c"/>
+  <circle cx="648" cy="92" r="52" fill="#ffb347" opacity="0.35"/>
+
+  <!-- deck accents -->
+  <rect x="60" y="60" width="150" height="34" rx="17" fill="#f3e3d1"/>
+  <rect x="60" y="104" width="112" height="34" rx="17" fill="#eddac5"/>
+
+  <!-- pool -->
+  <rect x="42" y="152" width="716" height="466" rx="46" fill="url(#water)"/>
+
+  <g clip-path="url(#poolClip)">
+    <!-- surface light -->
+    <g fill="none" stroke="#ffffff" stroke-linecap="round">
+      <path d="M20,232 C150,200 210,268 340,240 C470,212 530,278 660,250 C720,238 760,246 800,240" stroke-width="7" opacity="0.28"/>
+      <path d="M20,312 C140,286 220,346 330,322 C460,294 540,352 660,326 C720,314 760,320 800,316" stroke-width="6" opacity="0.20"/>
+      <path d="M20,404 C160,378 210,436 350,410 C470,388 540,442 660,418 C720,406 760,412 800,408" stroke-width="6" opacity="0.15"/>
+      <path d="M20,500 C150,476 230,530 350,506 C470,482 540,534 660,512 C720,502 760,506 800,502" stroke-width="5" opacity="0.12"/>
+      <path d="M20,578 C150,558 230,606 350,584 C470,562 540,608 660,588 C720,580 760,584 800,580" stroke-width="5" opacity="0.10"/>
+    </g>
+
+    <!-- swim ring shadow -->
+    <ellipse cx="238" cy="452" rx="88" ry="78" fill="#063a4c" opacity="0.16"/>
+    <!-- swim ring -->
+    <g transform="rotate(-20 230 436)">
+      <circle cx="230" cy="436" r="60" fill="none" stroke="#ff7a59" stroke-width="30"/>
+      <circle cx="230" cy="436" r="60" fill="none" stroke="#ffffff" stroke-width="30"
+              stroke-dasharray="47.12 47.12"/>
+      <circle cx="230" cy="436" r="60" fill="none" stroke="#0a5f7d" stroke-width="30" opacity="0.10"/>
+    </g>
+
+    <!-- bubbles -->
+    <g fill="#ffffff">
+      <circle cx="420" cy="470" r="11" opacity="0.38"/>
+      <circle cx="452" cy="512" r="7"  opacity="0.30"/>
+      <circle cx="398" cy="530" r="5"  opacity="0.26"/>
+      <circle cx="470" cy="440" r="6"  opacity="0.24"/>
+      <circle cx="560" cy="500" r="9"  opacity="0.22"/>
+      <circle cx="596" cy="546" r="5"  opacity="0.20"/>
+      <circle cx="150" cy="560" r="8"  opacity="0.20"/>
+      <circle cx="120" cy="516" r="5"  opacity="0.16"/>
+    </g>
+
+    <!-- ladder rails, submerged part -->
+    <g stroke="#e9f7fb" stroke-width="13" stroke-linecap="round" fill="none" opacity="0.85">
+      <path d="M628,352 L628,180"/>
+      <path d="M700,352 L700,180"/>
+    </g>
+    <g stroke="#e9f7fb" stroke-width="11" stroke-linecap="round" opacity="0.85">
+      <path d="M628,236 L700,236"/>
+      <path d="M628,290 L700,290"/>
+      <path d="M628,344 L700,344"/>
+    </g>
+  </g>
+
+  <!-- ladder handrail above the water -->
+  <path d="M628,200 L628,176 C628,138 700,138 700,176 L700,200"
+        fill="none" stroke="#f2fbfd" stroke-width="13" stroke-linecap="round"/>
+
+  <!-- pool coping -->
+  <rect x="42" y="152" width="716" height="466" rx="46" fill="none" stroke="#ffffff" stroke-width="10"/>
+</svg>
