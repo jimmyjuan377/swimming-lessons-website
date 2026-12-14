@@ -1,0 +1,368 @@
+/* ============================================================
+   custom.css - Leesure Swimming
+   My overrides on top of the Start Bootstrap "Agency" theme.
+   Loaded AFTER css/styles.css so these rules take precedence.
+   Goal: swap the theme's gold accent for a pool-blue palette
+   without fighting the rest of the design system.
+   ============================================================ */
+
+:root {
+  --pool:        #0d8fd9;
+  --pool-dark:   #0a6fa8;
+  --pool-darker: #085a8a;
+  --pool-deep:   #063b5c;
+  --pool-tint:   #eaf6fd;
+}
+
+/* ---- 1. Re-point Bootstrap's primary color ---- */
+:root,
+[data-bs-theme="light"] {
+  --bs-primary: var(--pool);
+  --bs-primary-rgb: 13, 143, 217;
+  --bs-link-color: var(--pool-dark);
+  --bs-link-hover-color: var(--pool-darker);
+}
+
+.text-primary { color: var(--pool) !important; }
+.bg-primary   { background-color: var(--pool) !important; }
+
+.btn-primary {
+  --bs-btn-bg: var(--pool);
+  --bs-btn-border-color: var(--pool);
+  --bs-btn-hover-bg: var(--pool-dark);
+  --bs-btn-hover-border-color: var(--pool-dark);
+  --bs-btn-active-bg: var(--pool-darker);
+  --bs-btn-active-border-color: var(--pool-darker);
+  --bs-btn-disabled-bg: var(--pool);
+  --bs-btn-disabled-border-color: var(--pool);
+  --bs-btn-focus-shadow-rgb: 13, 143, 217;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--pool-dark);
+  --bs-btn-border-color: var(--pool);
+  --bs-btn-hover-bg: var(--pool);
+  --bs-btn-hover-border-color: var(--pool);
+  --bs-btn-active-bg: var(--pool-dark);
+  --bs-btn-active-border-color: var(--pool-dark);
+  --bs-btn-focus-shadow-rgb: 13, 143, 217;
+}
+
+/* ---- 2. Navbar ---- */
+#mainNav .navbar-brand { color: var(--pool); }
+#mainNav .navbar-brand:hover,
+#mainNav .navbar-brand:focus { color: var(--pool-dark); }
+#mainNav .navbar-nav .nav-item .nav-link:hover,
+#mainNav .navbar-nav .nav-item .nav-link.active { color: var(--pool); }
+#mainNav.navbar-shrink .navbar-brand { color: var(--pool); }
+#mainNav.navbar-shrink .navbar-nav .nav-item .nav-link:hover,
+#mainNav.navbar-shrink .navbar-nav .nav-item .nav-link.active { color: var(--pool); }
+
+/* ---- 3. Masthead: tint the theme photo pool blue ---- */
+header.masthead {
+  background-color: var(--pool-deep);
+  background-image:
+    linear-gradient(rgba(6, 59, 92, 0.72), rgba(10, 111, 168, 0.62)),
+    url("../images/hero.svg");
+  background-size: cover;
+  background-position: center 60%;
+  padding-bottom: 4.5rem;
+}
+
+header.masthead .masthead-lede {
+  max-width: 44rem;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+header.masthead .masthead-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 2.5rem 0 0;
+}
+
+header.masthead .masthead-badges li {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.95rem;
+}
+
+/* ---- 4. Section headings ---- */
+.section-heading::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 4px;
+  margin: 1rem auto 0;
+  background: var(--pool);
+  border-radius: 2px;
+}
+
+.section-subheading { max-width: 46rem; margin-left: auto; margin-right: auto; }
+
+/* ---- 5. Lesson cards ---- */
+.lesson-card {
+  background: #fff;
+  border: 1px solid #e3e9ee;
+  border-top: 4px solid var(--pool);
+  border-radius: 10px;
+  padding: 2rem;
+  box-shadow: 0 2px 14px rgba(6, 59, 92, 0.06);
+}
+
+/* ---- 6. Pricing cards ---- */
+.price-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid #e3e9ee;
+  border-radius: 12px;
+  padding: 2.25rem 2rem;
+  text-align: center;
+  box-shadow: 0 2px 14px rgba(6, 59, 92, 0.06);
+}
+
+.price-card.featured {
+  border: 2px solid var(--pool);
+  background: var(--pool-tint);
+}
+
+.price-card .ribbon {
+  position: absolute;
+  top: -0.85rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--pool);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.price-card .price {
+  font-family: "Montserrat", sans-serif;
+  font-size: 3.25rem;
+  font-weight: 700;
+  color: var(--pool-deep);
+  line-height: 1;
+  margin: 1rem 0 0.5rem;
+}
+
+.price-card .price .cur { font-size: 1.5rem; vertical-align: super; }
+.price-card .price .per { font-size: 1rem; font-weight: 400; color: #6c757d; }
+.price-card .price-ask { font-size: 1.5rem; }
+.price-card .price-note { font-size: 0.9rem; }
+
+/* ---- 7. Checkmark lists ---- */
+.ticks { margin: 1.25rem 0; text-align: left; }
+
+.ticks li {
+  position: relative;
+  padding-left: 1.75rem;
+  margin-bottom: 0.6rem;
+  color: #495057;
+}
+
+.ticks li::before {
+  content: "\2713";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--pool);
+  font-weight: 700;
+}
+
+.creds li {
+  position: relative;
+  padding-left: 1.75rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--pool-deep);
+}
+
+.creds li::before {
+  content: "\f0a3";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  left: 0;
+  color: var(--pool);
+}
+
+/* ---- 8. About ---- */
+.about-photo {
+  background: var(--pool-tint);
+  padding: 1.25rem;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- 9. FAQ accordion ---- */
+.accordion-button:not(.collapsed) {
+  color: var(--pool-deep);
+  background-color: var(--pool-tint);
+  box-shadow: inset 0 -1px 0 rgba(6, 59, 92, 0.12);
+}
+
+.accordion-button:focus {
+  border-color: var(--pool);
+  box-shadow: 0 0 0 0.2rem rgba(13, 143, 217, 0.22);
+}
+
+.accordion-button { font-family: "Montserrat", sans-serif; font-weight: 700; }
+
+/* ---- 10. Contact + footer ---- */
+section#contact {
+  background-color: var(--pool-deep);
+  background-image: none; /* theme pointed at a map image I removed */
+}
+section#contact .section-heading { color: #fff; }
+section#contact .section-subheading { color: rgba(255, 255, 255, 0.82) !important; }
+section#contact .contact-list { font-size: 1.05rem; line-height: 2.2; color: rgba(255, 255, 255, 0.92); }
+section#contact .contact-list a { color: #fff; text-decoration: underline; }
+section#contact .contact-list a:hover { color: var(--pool-tint); }
+section#contact .contact-list .text-primary { color: #7ec8f2 !important; }
+
+.footer { background: #06283c; color: rgba(255, 255, 255, 0.78); }
+.footer a:hover { color: var(--pool-tint); }
+
+/* ---- 11. Small screens ---- */
+@media (max-width: 575.98px) {
+  header.masthead .masthead-heading { font-size: 2.25rem; line-height: 2.5rem; }
+  .price-card .price { font-size: 2.5rem; }
+}
+
+/* ============================================================
+   12. Resume page (resume.html)
+   ============================================================ */
+
+.resume-header {
+  padding: 11rem 0 4rem;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(160deg, var(--pool-deep) 0%, var(--pool-dark) 100%);
+}
+
+.resume-name {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 3rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.75rem;
+}
+
+.resume-tagline {
+  font-family: "Roboto Slab", serif;
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 40rem;
+  margin: 0 auto 1.75rem;
+}
+
+.resume-body { padding-top: 4rem; }
+
+.resume-block { margin-bottom: 3.25rem; }
+
+.resume-section-title {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pool-deep);
+  padding-bottom: 0.6rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 3px solid var(--pool-tint);
+}
+
+.resume-entry {
+  position: relative;
+  padding-left: 1.75rem;
+  margin-bottom: 2rem;
+  border-left: 3px solid var(--pool-tint);
+}
+
+.resume-entry::before {
+  content: "";
+  position: absolute;
+  left: -0.5rem;
+  top: 0.4rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--pool);
+}
+
+.resume-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.resume-entry-head h3 {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+  color: #212529;
+}
+
+.resume-dates {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--pool-dark);
+  white-space: nowrap;
+}
+
+.resume-role {
+  font-family: "Roboto Slab", serif;
+  font-style: italic;
+  color: #6c757d;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.resume-points { padding-left: 1.1rem; margin-bottom: 0; }
+.resume-points li { color: #495057; margin-bottom: 0.4rem; }
+
+.resume-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.resume-badges li {
+  background: var(--pool-tint);
+  border: 1px solid rgba(13, 143, 217, 0.3);
+  color: var(--pool-deep);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 999px;
+  padding: 0.5rem 1.15rem;
+}
+
+.resume-skill-group {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--pool-dark);
+  margin-bottom: 0.75rem;
+}
+
+@media (max-width: 575.98px) {
+  .resume-header { padding: 9rem 0 3rem; }
+  .resume-name { font-size: 2.1rem; }
+}
