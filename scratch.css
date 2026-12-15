@@ -1,0 +1,8 @@
+body {
+    background-color: lightblue;
+    color: darkblue;
+    font-family: Verdana, sans-serif;
+  }
+  h1{font-size: large;}
+  li{font-size: medium;}
+  ul{margin-left: auto;}
