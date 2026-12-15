@@ -165,6 +165,8 @@
 
   .answers button:focus-visible { outline: 3px solid var(--pool); outline-offset: 2px; }
 
+  .answers button:disabled { opacity: .55; cursor: default; transform: none; }
+
   /* ---------- result ---------- */
 
   .level-badge {
@@ -240,7 +242,7 @@
 
   <header>
     <h1>Swim Level Finder</h1>
-    <p class="sub">Answer five questions &mdash; your swimmer crosses the pool as you go.</p>
+    <p class="sub">Answer six questions &mdash; your swimmer crosses the pool as you go.</p>
   </header>
 
   <div class="pool">
@@ -318,6 +320,15 @@
         { text: "Yes, and they know freestyle",   pts: 2 }
       ]
     }
+,
+    {
+      q: "Have they taken swim lessons before?",
+      a: [
+        { text: "No \u2014 this would be their first", pts: 0 },
+        { text: "A few, a while back",                 pts: 1 },
+        { text: "Yes, fairly recently",                pts: 2 }
+      ]
+    }
   ];
 
   var LEVELS = [
@@ -329,19 +340,19 @@
     },
     {
       name: "Level 2 — Floating &amp; Breath Control",
-      min: 4,
+      min: 5,
       blurb: "They're comfortable in the water and ready to build the safety skills everything else rests on.",
       focus: ["Independent front and back floats", "Rolling front to back", "Kicking with a board", "Returning to the wall on their own"]
     },
     {
       name: "Level 3 — Stroke Basics",
-      min: 7,
+      min: 9,
       blurb: "The fundamentals are there. Now we turn floating and kicking into real strokes.",
       focus: ["Freestyle with side breathing", "Backstroke arms and kick", "Treading water", "Deep-end confidence"]
     },
     {
       name: "Level 4 — Stroke Refinement",
-      min: 9,
+      min: 11,
       blurb: "A confident swimmer who's ready to get faster and cleaner, not just stay afloat.",
       focus: ["Breathing rhythm and endurance", "Breaststroke and butterfly basics", "Flip turns off the wall", "Longer continuous swims"]
     }
@@ -385,6 +396,9 @@
   }
 
   function answer(event) {
+    var live = card.querySelectorAll("button");
+    for (var d = 0; d < live.length; d++) { live[d].disabled = true; }
+
     score += Number(event.currentTarget.getAttribute("data-pts"));
     current++;
     moveSwimmer(current / QUESTIONS.length);
@@ -402,7 +416,7 @@
       if (score >= LEVELS[i].min) { level = LEVELS[i]; }
     }
 
-    progress.textContent = "Made it across — " + score + " of 10 points";
+    progress.textContent = "Made it across — " + score + " of " + (QUESTIONS.length * 2) + " points";
 
     var html = '<div class="result">';
     html += '<span class="level-badge">Recommended start</span>';
